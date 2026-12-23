@@ -23,3 +23,23 @@ map integration and grid controller are original design choices. They
 are not attributed as algorithms or experimental results of Tschantz
 et al. or Zhang et al. The existing paper citations motivate the
 comparisons; numerical reproduction remains a separate deliverable.
+
+## Representation-first development
+
+The [specification](CompNeuro_Representation_First_Implementation.md) is the
+design source for this local synthetic pilot. See the Tschantz and Zhang
+entries above and the pinned [upstream revisions](../reproduction/README.md).
+Additional primary sources for the scope of later stages follow.
+
+- Banino et al. (2018). Vector-based navigation using grid-like
+  representations in artificial agents. https://doi.org/10.1038/s41586-018-0102-6
+- Schaeffer, Khona and Fiete (2022). No Free Lunch from Deep Learning in
+  Neuroscience. [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2022/hash/66808849a9f5d8e2d00dbdc844de6333-Abstract-Conference.html)
+- Derdikman et al. (2009). Fragmentation of grid cell maps in a
+  multicompartment environment. https://doi.org/10.1038/nn.2396
+- Amedi et al. (2007). Shape conveyed by visual-to-auditory sensory
+  substitution activates the lateral occipital complex.
+  https://doi.org/10.1038/nn1912
+
+The orthogonal mappings, replay generator, supervised losses, absolute
+margins and module interventions here are local design choices.

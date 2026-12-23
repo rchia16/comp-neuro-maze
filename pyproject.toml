@@ -24,5 +24,9 @@ py-modules = [
   "sequential", "navigation", "profile_execution", "flex_policy", "flex_world", "flex_episode",
   "flex_score", "experiment2", "analyse_flex", "flex_probes",
   "recovery_batch", "recovery_pilot", "analyse_recovery",
-  "branch_check", "audit_recovery", "pilot_report"
+  "branch_check", "audit_recovery", "pilot_report",
+  "representation_data", "pretrain_spatial", "train_representation",
+  "evaluate_representation", "analyze_representation", "run_representation",
+  "audit_transfer", "diagnostic_models", "diagnostic_correction",
+  "diagnostic_probes", "diagnostic_report", "run_mechanistic"
 ]

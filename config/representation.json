@@ -1,0 +1,23 @@
+{
+  "version": "square-replay-v1",
+  "seeds": [401, 402],
+  "mapping_seeds": {"A": 21, "B": 37, "unseen": 59},
+  "penalties": [0, 0.01],
+  "pretrain_updates": 120,
+  "updates": 80,
+  "batch": 48,
+  "parents": 4,
+  "validation_windows": 128,
+  "pairs": 128,
+  "normalizer_macs": 10000,
+  "learning_rate": 0.008,
+  "gates": {
+    "reference_min": 0.7,
+    "reference_max": 0.97,
+    "error_fraction_of_null": 0.65,
+    "restored_fraction_of_missing": 0.85,
+    "range_criterion_m": 0.6,
+    "match_margin_m": 0.05,
+    "cost_margin": 0.05
+  }
+}

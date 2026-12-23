@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local representation-first replays, checkpoints and evaluation traces
+/results/representation*/
+/results/mechanistic*/

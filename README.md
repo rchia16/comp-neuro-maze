@@ -1,3 +1,40 @@
+# CompNeuro Maze | Targeted mechanistic validation
+
+The [diagnostic audit](docs/mechanistic_validation.md) reports the
+[requested checks](docs/targetted_mechanistic_validation.md) on odometry,
+sensory correction and specialist transfer. With the model and test
+extras installed, run from the repository root.
+
+```bash
+python run_mechanistic.py
+```
+
+Each run creates a fresh `results/mechanistic_*` folder. It checks
+observability first, reuses local pilot weights when present and runs
+only the selected fresh-seed verification contrasts. Use `--pilot-only`
+to omit verification. No navigation, grid analysis or job submission
+is included.
+
+# CompNeuro Maze | Representation-first development
+
+The [governing specification](docs/CompNeuro_Representation_First_Implementation.md)
+defines a separate local study. See the [pilot audit](docs/representation.md)
+for development gates, measurements, limitations and evidence files.
+Autonomous Experiment 2 and CETUS confirmation remain suspended.
+
+Use the existing Python environment with the model and test extras, or
+install them with the original setup below. Run from the repository root.
+
+```bash
+python -m pytest -q
+python run_representation.py
+```
+
+The runner prints a fresh directory under `results/representation_*`.
+It stops on failure of either scientific prerequisite. No server job,
+final-test evaluation or automatic expansion follows. The v0.4.1 and
+Experiment 1 commands below are historical, independent entry points.
+
 # CompNeuro Maze | v0.4.1
 
 **Local recovery rerun complete.** More starts resolved the exact primary

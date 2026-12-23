@@ -1,0 +1,17 @@
+{
+  "source": "results/representation_dev",
+  "base_config": "config/representation.json",
+  "pilot": [401, 402],
+  "verification": [501, 502],
+  "verify_motion": ["recurrent", "B", "C"],
+  "verify_frozen": ["A", "B", "C", "C_general"],
+  "penalties": [0, 0.01],
+  "windows": 64,
+  "blackout_sd_m": 0.18,
+  "sensor_sd": 0.025,
+  "recovery_fraction": 0.5,
+  "coupling_rate": 0.35,
+  "caps": [0, 2, 16],
+  "position_margin_m": 0.05,
+  "cost_margin": 0.05
+}
