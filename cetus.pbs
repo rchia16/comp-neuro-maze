@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N flex
+#PBS -l select=1:ncpus=1:mem=5gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?}"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export MPLBACKEND=Agg
+py="${PYTHON_BIN:-$PWD/.venv/bin/python}"
+case "${ACTION:-worker}" in
+  worker) "$py" -u experiment2.py --out "$DEST" --config "$CONFIG" --index "${PBS_ARRAY_INDEX:-${INDEX:?}}" ;;
+  report) "$py" analyse_flex.py "$DEST" ;;
+  regression) "$py" -m pytest -q && "$py" make_benchmark.py && "$py" compare_models.py --smoke --out "$DEST" ;;
+  *) exit 2 ;;
+esac

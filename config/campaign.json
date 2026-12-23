@@ -1,0 +1,109 @@
+{
+  "models": [
+    "reactive",
+    "feedforward",
+    "recurrent",
+    "A",
+    "B",
+    "C",
+    "C_general",
+    "C_random",
+    "C_unrelated",
+    "C_fixed",
+    "reactive_small",
+    "feedforward_small",
+    "reactive+",
+    "feedforward+",
+    "recurrent+",
+    "A+",
+    "B+",
+    "C+",
+    "B_capacity",
+    "B_compute"
+  ],
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "penalties": [
+    0,
+    0.01,
+    0.1,
+    1
+  ],
+  "checkpoints": [
+    0,
+    5,
+    10,
+    20,
+    40,
+    60,
+    80,
+    100
+  ],
+  "early": 20,
+  "episodes": 2000,
+  "steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "fractions": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "ref": 1338,
+  "H": 334,
+  "native": {
+    "reactive": 132,
+    "feedforward": 204,
+    "recurrent": 276,
+    "A": 1338,
+    "B": 738,
+    "C": 795,
+    "C_general": 1644,
+    "C_random": 1644,
+    "C_unrelated": 1644,
+    "C_fixed": 1644,
+    "reactive_small": 44,
+    "feedforward_small": 68,
+    "reactive+": 804,
+    "feedforward+": 876,
+    "recurrent+": 948,
+    "A+": 2010,
+    "B+": 2250,
+    "C+": 2316,
+    "B_capacity": 1646,
+    "B_compute": 1629
+  },
+  "mode": "discrete",
+  "pretrain": 64,
+  "adapt": 3,
+  "variants": 4,
+  "lr": 0.01,
+  "all_traces": false,
+  "split": "confirm",
+  "criterion": 0.7,
+  "families": [
+    "L",
+    "S",
+    "U"
+  ],
+  "holdout": [
+    "M",
+    "W"
+  ],
+  "offset": 4
+}

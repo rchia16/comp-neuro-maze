@@ -1,0 +1,79 @@
+{
+  "dodsworth": {
+    "priority": 2,
+    "title": "Navigation and perception of spatial layout in virtual echo-acoustic space",
+    "doi": "10.17632/j3t9t8dxpk.1",
+    "source": "https://data.mendeley.com/datasets/j3t9t8dxpk/1",
+    "kind": "mendeley",
+    "api": "https://data.mendeley.com/public-api/datasets/j3t9t8dxpk/files?folder_id=root&version=1",
+    "size": "22.1 KB",
+    "license": "CC BY 4.0",
+    "purpose": "Participant-level summary; external behavioral benchmark, not raw trajectories"
+  },
+  "martolini": {
+    "priority": 3,
+    "title": "Effects of audio-motor training on spatial representations in long-term late blindness",
+    "doi": "10.5281/zenodo.7199176",
+    "source": "https://zenodo.org/records/7199176",
+    "kind": "zenodo",
+    "record": "7199176",
+    "size": "small",
+    "license": "Check record terms",
+    "purpose": "Behavior and per-trial ROI/time-window ERP amplitudes, not continuous EEG"
+  },
+  "stereosonic": {
+    "priority": 3,
+    "title": "Stereosonic vision",
+    "doi": "10.1371/journal.pone.0199389",
+    "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199389",
+    "kind": "direct",
+    "url": "https://www.robots.ox.ac.uk/~daniela/research/stereosonic_vision/static/stereosonic_vision_data.zip",
+    "filename": "stereosonic_vision_data.zip",
+    "size": "unknown",
+    "license": "Check archive terms",
+    "purpose": "Auditory encoding comparison and maze performance; author-reported archive URL, not confirmed live"
+  },
+  "audiomaze": {
+    "priority": 2,
+    "title": "AudioMaze sample data",
+    "doi": "10.1111/ejn.15131",
+    "source": "https://eeglab.ucsd.edu/wiki/Audiomaze",
+    "kind": "manual",
+    "large": true,
+    "size": "332 MB",
+    "license": "Confirm download/reuse terms with lab",
+    "purpose": "One participant/session with EEG and motion capture; inspect event and marker schema before extracting trajectories"
+  },
+  "zhang": {
+    "priority": 1,
+    "title": "Inductive biases of neural network modularity in spatial navigation",
+    "doi": "10.5061/dryad.jdfn2z3j3",
+    "source": "https://datadryad.org/dataset/doi:10.5061/dryad.jdfn2z3j3",
+    "kind": "manual",
+    "large": true,
+    "size": "5.25 GB",
+    "license": "Check Dryad terms",
+    "purpose": "Original checkpoints, macaque behavior, training curves; reproduce original analysis first"
+  },
+  "norman": {
+    "priority": 3,
+    "title": "Human click-based echolocation: 10-week training program",
+    "doi": "10.1371/journal.pone.0252330",
+    "source": "https://doi.org/10.1371/journal.pone.0252330",
+    "kind": "manual",
+    "size": "supplementary data",
+    "license": "Check data terms",
+    "purpose": "Learning trajectories and transfer; not identical sonification"
+  },
+  "hutubs": {
+    "priority": 4,
+    "title": "HUTUBS head-related transfer functions",
+    "doi": "",
+    "source": "https://depositonce.tu-berlin.de/items/dc2a3076-a291-417e-97f0-7697e332c960",
+    "kind": "manual",
+    "large": true,
+    "size": "large",
+    "license": "Check dataset terms",
+    "purpose": "Later waveform and spatial-audio rendering; not human navigation outcomes"
+  }
+}

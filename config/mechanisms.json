@@ -1,0 +1,32 @@
+{
+  "version": "3.0-local",
+  "seeds": [0, 1, 2, 3, 4],
+  "penalties": [0.0, 0.001, 0.01, 0.05],
+  "adaptation_penalties": [0.0, 0.001],
+  "generator_hidden": 12,
+  "generator_epochs": 20,
+  "epochs": 15,
+  "batch_episodes": 32,
+  "window": 4,
+  "train_windows": 512,
+  "max_steps": 8,
+  "a_steps": [0, 4, 8, 16, 32],
+  "a_tolerance": 0.001,
+  "learning_rate": 0.003,
+  "pretrain_steps": 200,
+  "pretrain_batch": 128,
+  "recognition_hidden": 32,
+  "train_noise": 0.025,
+  "train_missing": 0.05,
+  "train_movement_noise": 0.005,
+  "eval_batch_episodes": 32,
+  "eval_draws": 3,
+  "cost_unit_macs": 1000,
+  "conditions": {
+    "reference": {},
+    "sensory_noise": {"noise": 0.12},
+    "missing": {"missing": 0.3},
+    "movement_noise": {"movement_noise": 0.025},
+    "remapped": {"mapping": "mixed_linear"}
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "note": "Known inverse sanity check only; no learned inference or navigation.",
+  "config": {
+    "version": "2.2-variable-width",
+    "seed": 20261215,
+    "step_m": 0.35,
+    "range_cap_m": 8.0,
+    "rays_deg": [
+      90,
+      0,
+      -90
+    ],
+    "observation_mapping": "mixed_log",
+    "feature_noise_sd": 0.02,
+    "variants_per_shape": 12,
+    "replays_per_variant": 3,
+    "heldout_family": "zigzag",
+    "base_widths_m": [
+      1.6,
+      2.4
+    ],
+    "door_widths_m": [
+      0.8,
+      1.2
+    ],
+    "taper_change_m": 0.4,
+    "taper_length_m": 1.8,
+    "taper_ramp_m": 0.65,
+    "door_length_m": 0.7,
+    "feature_from_end_m": 2.0,
+    "replay_offset_fractions": [
+      0.0,
+      -0.3,
+      0.3
+    ],
+    "note": "Paired width profiles; modality-neutral synthetic observations."
+  },
+  "n_parents": 60,
+  "n_mazes": 240,
+  "n_episodes": 720,
+  "n_frames": 44328,
+  "by_split": {
+    "train": {
+      "abs_error_sum": 4511.67822950387,
+      "uncensored_count": 40360,
+      "capped_count": 140,
+      "capped_abs_error_sum": 25.611335413913576,
+      "frames": 13500,
+      "uncensored_mae_m": 0.11178588279246457,
+      "capped_mae_m": 0.18293811009938268
+    },
+    "validation": {
+      "abs_error_sum": 1144.4524144140266,
+      "uncensored_count": 10204,
+      "capped_count": 20,
+      "capped_abs_error_sum": 1.4747868648880953,
+      "frames": 3408,
+      "uncensored_mae_m": 0.11215723387044557,
+      "capped_mae_m": 0.07373934324440476
+    },
+    "test_parent": {
+      "abs_error_sum": 1158.0358936821083,
+      "uncensored_count": 10308,
+      "capped_count": 24,
+      "capped_abs_error_sum": 0.008819121853349543,
+      "frames": 3444,
+      "uncensored_mae_m": 0.11234341227028602,
+      "capped_mae_m": 0.00036746341055623094
+    },
+    "test_family": {
+      "abs_error_sum": 7927.459024526789,
+      "uncensored_count": 68920,
+      "capped_count": 3008,
+      "capped_abs_error_sum": 462.37747228888196,
+      "frames": 23976,
+      "uncensored_mae_m": 0.11502407174298881,
+      "capped_mae_m": 0.1537159149896549
+    }
+  },
+  "by_condition": {
+    "uniform": {
+      "abs_error_sum": 3692.2236587564967,
+      "uncensored_count": 32448,
+      "capped_count": 798,
+      "capped_abs_error_sum": 122.36810342238424,
+      "frames": 11082,
+      "uncensored_mae_m": 0.11378894411848177,
+      "capped_mae_m": 0.15334348799797523
+    },
+    "narrowing": {
+      "abs_error_sum": 3680.495456805935,
+      "uncensored_count": 32448,
+      "capped_count": 798,
+      "capped_abs_error_sum": 122.36810342238421,
+      "frames": 11082,
+      "uncensored_mae_m": 0.11342749805245116,
+      "capped_mae_m": 0.1533434879979752
+    },
+    "widening": {
+      "abs_error_sum": 3700.823254064663,
+      "uncensored_count": 32448,
+      "capped_count": 798,
+      "capped_abs_error_sum": 122.36810342238421,
+      "frames": 11082,
+      "uncensored_mae_m": 0.1140539710942019,
+      "capped_mae_m": 0.1533434879979752
+    },
+    "doorway": {
+      "abs_error_sum": 3668.0831924997256,
+      "uncensored_count": 32448,
+      "capped_count": 798,
+      "capped_abs_error_sum": 122.36810342238421,
+      "frames": 11082,
+      "uncensored_mae_m": 0.11304497018305368,
+      "capped_mae_m": 0.1533434879979752
+    }
+  },
+  "maze_counts": {
+    "train/L/uniform": 8,
+    "train/L/narrowing": 8,
+    "train/L/widening": 8,
+    "train/L/doorway": 8,
+    "validation/L/uniform": 2,
+    "validation/L/narrowing": 2,
+    "validation/L/widening": 2,
+    "validation/L/doorway": 2,
+    "test_parent/L/uniform": 2,
+    "test_parent/L/narrowing": 2,
+    "test_parent/L/widening": 2,
+    "test_parent/L/doorway": 2,
+    "train/S/uniform": 8,
+    "train/S/narrowing": 8,
+    "train/S/widening": 8,
+    "train/S/doorway": 8,
+    "validation/S/uniform": 2,
+    "validation/S/narrowing": 2,
+    "validation/S/widening": 2,
+    "validation/S/doorway": 2,
+    "test_parent/S/uniform": 2,
+    "test_parent/S/narrowing": 2,
+    "test_parent/S/widening": 2,
+    "test_parent/S/doorway": 2,
+    "train/U/uniform": 8,
+    "train/U/narrowing": 8,
+    "train/U/widening": 8,
+    "train/U/doorway": 8,
+    "validation/U/uniform": 2,
+    "validation/U/narrowing": 2,
+    "validation/U/widening": 2,
+    "validation/U/doorway": 2,
+    "test_parent/U/uniform": 2,
+    "test_parent/U/narrowing": 2,
+    "test_parent/U/widening": 2,
+    "test_parent/U/doorway": 2,
+    "test_family/M/uniform": 12,
+    "test_family/M/narrowing": 12,
+    "test_family/M/widening": 12,
+    "test_family/M/doorway": 12,
+    "test_family/W/uniform": 12,
+    "test_family/W/narrowing": 12,
+    "test_family/W/widening": 12,
+    "test_family/W/doorway": 12
+  },
+  "sha256": {
+    "mazes.json": "c7e4bbc70d0ad9cc3d2fbd85cdaa4c42ca3cbb4099d20d32bdd1520fc46daf3a",
+    "observations.csv": "f2ba408528b34ac51e4676c08ad4e7415022670d06dfb62cd12df123eee3a5e6",
+    "targets.csv": "66b69045fdf1e49e0438adea536462e8891471c62d1b5b15b17d12e8546cf90a"
+  }
+}

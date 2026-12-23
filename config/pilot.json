@@ -1,0 +1,77 @@
+{
+  "models": [
+    "reactive",
+    "feedforward",
+    "recurrent",
+    "A",
+    "B",
+    "C"
+  ],
+  "seeds": [
+    11,
+    12
+  ],
+  "penalties": [
+    0.01
+  ],
+  "checkpoints": [
+    0,
+    40,
+    100
+  ],
+  "early": 40,
+  "episodes": 40,
+  "steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "fractions": [
+    0.75,
+    0.5,
+    0.25
+  ],
+  "ref": 1338,
+  "H": 334,
+  "native": {
+    "reactive": 132,
+    "feedforward": 204,
+    "recurrent": 276,
+    "A": 1338,
+    "B": 738,
+    "C": 795,
+    "C_general": 1644,
+    "C_random": 1644,
+    "C_unrelated": 1644,
+    "C_fixed": 1644,
+    "reactive_small": 44,
+    "feedforward_small": 68,
+    "reactive+": 804,
+    "feedforward+": 876,
+    "recurrent+": 948,
+    "A+": 2010,
+    "B+": 2250,
+    "C+": 2316
+  },
+  "mode": "discrete",
+  "pretrain": 64,
+  "adapt": 3,
+  "variants": 1,
+  "lr": 0.01,
+  "all_traces": false,
+  "split": "pilot",
+  "criterion": 0.7,
+  "families": [
+    "L",
+    "S",
+    "U"
+  ],
+  "holdout": [
+    "M",
+    "W"
+  ],
+  "offset": 0
+}

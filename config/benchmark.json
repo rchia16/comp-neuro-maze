@@ -1,0 +1,21 @@
+{
+  "version": "2.2-variable-width",
+  "seed": 20261215,
+  "step_m": 0.35,
+  "range_cap_m": 8.0,
+  "rays_deg": [90, 0, -90],
+  "observation_mapping": "mixed_log",
+  "feature_noise_sd": 0.02,
+  "variants_per_shape": 12,
+  "replays_per_variant": 3,
+  "heldout_family": "zigzag",
+  "base_widths_m": [1.6, 2.4],
+  "door_widths_m": [0.8, 1.2],
+  "taper_change_m": 0.4,
+  "taper_length_m": 1.8,
+  "taper_ramp_m": 0.65,
+  "door_length_m": 0.7,
+  "feature_from_end_m": 2.0,
+  "replay_offset_fractions": [0.0, -0.3, 0.3],
+  "note": "Paired width profiles; modality-neutral synthetic observations."
+}
