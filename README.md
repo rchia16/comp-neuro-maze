@@ -1,3 +1,22 @@
+# Experiment 2 | Continuous steering development
+
+The [v2 pilot](docs/steering.md) implements an abstract engineering test
+alongside the historical pilots. The auditory comparison and confirmatory
+campaign remain pending. From the root in the comp-neuro Conda environment
+run the following commands with a fresh output path.
+
+```powershell
+conda activate comp-neuro
+$env:OMP_NUM_THREADS = "1"
+$env:MKL_NUM_THREADS = "1"
+python -m pytest -q
+python run_steering.py --smoke --model B --out results/steering_example
+```
+
+The output includes the plan, validated key sequences, model states,
+trial rows, replay logs and six descriptive figures. Experiment 1 retains
+its independent commands and dependencies below.
+
 # CompNeuro Maze | Targeted mechanistic validation
 
 The [diagnostic audit](docs/mechanistic_validation.md) reports the

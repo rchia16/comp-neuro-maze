@@ -9,7 +9,6 @@ from importlib.metadata import version
 from pathlib import Path
 import platform
 import os
-import resource
 import subprocess
 import sys
 from time import perf_counter
@@ -286,9 +285,12 @@ def main() -> None:
         log.update(state="failed", error=traceback.format_exc())
         raise
     finally:
-        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        log.update(seconds=perf_counter() - start,
-                   peak_bytes=peak * (1 if sys.platform == "darwin" else 1024))
+        peak = None
+        if os.name == "posix":
+            import resource
+            peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+            peak *= 1 if sys.platform == "darwin" else 1024
+        log.update(seconds=perf_counter() - start, peak_bytes=peak)
         save(status, log)
     if log["state"].startswith("blocked"):
         raise SystemExit(2)

@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N steering_dev
+#PBS -l select=1:ncpus=1:mem=5gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+set -euo pipefail
+cd "${PBS_O_WORKDIR:?}"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export MPLBACKEND=Agg
+models=(reactive feedforward recurrent A B C)
+model=${models[${PBS_ARRAY_INDEX:-0}]}
+out="${DEST:?}/$model"
+args=()
+if [[ -f "$out/manifest.json" ]]; then
+    args+=(--resume)
+fi
+conda run --no-capture-output -n comp-neuro python -u run_steering.py \
+    --out "$out" --model "$model" --smoke "${args[@]}"

@@ -110,6 +110,7 @@ class Agent(nn.Module):
         remove=None,
         forget=False,
         deliberate=4,
+        action_sampler=sample,
     ):
         meter = Meter(cap)
         w = self.width
@@ -199,7 +200,7 @@ class Agent(nn.Module):
                 h = (h + self.think(h)).tanh()
                 thoughts += 1
         meter.charge("action", reserve)
-        a, lp = sample(self.read(h), u[0])
+        a, lp = action_sampler(self.read(h), u[0])
         return (
             a,
             score + lp,

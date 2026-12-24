@@ -2,7 +2,6 @@
 
 import argparse
 import copy
-import fcntl
 import gzip
 import itertools
 import json
@@ -54,6 +53,8 @@ def jobs(c):
 
 
 def record(root, c):
+    import fcntl
+
     source = digest(
         {p.name: p.read_text() for p in sorted(Path(".").glob("*.py"))}
     )
@@ -336,6 +337,8 @@ def component_swap(agent, job, c, info, tmp):
 
 
 def run(root, c, index, study):
+    import fcntl
+
     name, seed, pressure = jobs(c)[index]
     job = root / f"job-{index:04}"
     job.mkdir(exist_ok=True)
