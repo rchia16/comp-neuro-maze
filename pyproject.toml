@@ -29,6 +29,7 @@ py-modules = [
   "evaluate_representation", "analyze_representation", "run_representation",
   "audit_transfer", "diagnostic_models", "diagnostic_correction",
   "diagnostic_probes", "diagnostic_report", "run_mechanistic",
+  "correction_models", "correction_report", "run_correction",
   "steering", "steering_checks", "steering_transfer", "run_steering",
   "analyse_steering"
 ]

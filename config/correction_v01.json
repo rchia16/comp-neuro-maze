@@ -1,0 +1,16 @@
+{
+  "version": "aligned-correction-v0.1",
+  "base_config": "config/representation.json",
+  "seed_pairs": [[601, 701], [602, 702]],
+  "windows": 32,
+  "batch": 24,
+  "updates": 30,
+  "penalty": 0,
+  "blackout_sd_m": 0.18,
+  "sensor_sd": 0.025,
+  "caps": [0, 2, 16],
+  "gru_widths": [4, 8, 9, 10, 30],
+  "capacity_margin": 0.1,
+  "cost_margin": 0.05,
+  "position_margin_m": 0.05
+}

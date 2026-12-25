@@ -153,3 +153,26 @@ Before finishing a change, confirm the following where applicable:
 
 If a convention conflicts with an explicitly requested change, explain
 that conflict and document the reason for departing from the convention.
+
+## 8. Research documentation
+
+- Follow SF-05 and DL-11 (revision 1.1). Cite section IDs and revisions.
+  Treat supplied snapshots as read-only and flag missing or conflicting
+  sources. Keep the research project and AudioMaze out of runtime inputs.
+- Keep the README short. Link the current environment, tested command,
+  output, limitations, historical work and superseded instructions.
+  Keep versioned engineering briefs under docs/. Link exact settings and
+  document rationale, files, inputs, units, state, training, controls,
+  splits, exclusions, cost, scoring, outputs and failure interpretation.
+  Retain dated evidence and use existing methods and verification notes.
+- Numbered designs own rationale. SP alone governs shared methods. Pin
+  revision and hash, preserve FLEX0–FLEX8, name local fixtures, scorer,
+  manifest and parity checks, and report mismatches (SP-08/13/15/16).
+  Abstract features cannot establish auditory parity.
+- For each run or test record commit and diff or source hashes, config and
+  data hashes, environment, hardware, command, seeds, time, artefacts,
+  denominators, failures and untested scope. Keep bulk evidence local.
+  Use SF-05 status terms and distinguish reported work from tested scope.
+  Return dated RS entries including failures. Only propose DL entries for
+  new decisions, with rationale, alternatives and affected sections.
+  Flag prospective XP or SP changes for project review.

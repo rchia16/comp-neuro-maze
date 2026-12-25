@@ -181,3 +181,33 @@ only. It cannot support confidence intervals, multiplicity-adjusted
 improvement claims or human predictions. Replicated independent runs,
 counterbalanced lists, locked performance margins and calibration of caps
 and timing are prerequisites for interpretation.
+
+## Archived turn audit
+
+**RS entry, 25 December 2026 | VALIDATED local record counts only.**
+The six `results/steering_checked/<model>/manifest.json` files identify
+commit `451b1bd141969085d8074e24b75f6fff79458d39`, abstract seed 11.
+All recorded source digests match the corresponding files at 77972e8
+using the runner's JSON text hashing. No new training or transfer run.
+
+Pair `plan.json` training episodes by index with `cp100/history.json`.
+The six policies exited 14/72 episodes. Only 2/54 nonzero-angle attempts
+succeeded, one each for feedforward and recurrent. The five-point failure
+term thus changed little across turns. Training disables evidence timing,
+so missing training timestamps cannot diagnose cue availability.
+In `cp100/trials.json`, continuous R trials with nonzero angle yielded
+0/30 exits. All 30 fingerprints have bounded key sequences in
+`validation.json` from [course validation](../steering_checks.py).
+This separates scripted feasibility from acquisition. The short schedule
+does not isolate why the policies failed. Revise before interpreting
+transfer.
+
+SP revision 1.1, protocol v2.0, SHA-256
+`02f3006edbb182f7b23153a8a02a56ab3b9c8809fa4eba5cf9cab7078cc2ea99`
+supersedes the authority claim in the older brief §8. Local fixtures
+include [replay cases](../config/replay_v2.json) and
+[FLEX0–FLEX8](../flex_world.py). See the [manifest writer](../run_steering.py),
+[scorer](../analyse_steering.py) and [tests](../tests/test_steering.py).
+The abstract input, development scorer, synthetic segments and missing
+audio and independent scoring checks leave SP-01–08 and SP-13–16 parity
+unverified. No auditory comparison or change to shared identifiers.
