@@ -1,6 +1,8 @@
 # CompNeuro Maze
 
 ## Doorway spatial updating
+[GRU response comparison and matched controls](docs/doorway_gru.md)
+
 [Paired strategy recovery](docs/doorway_paired.md) passes Gate 4. Gate 3 still requires revision.
 
 

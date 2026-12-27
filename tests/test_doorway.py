@@ -143,3 +143,60 @@ def test_recovery_does_not_pass_identical_strategies():
         np.random.default_rng(1),
     )
     assert result["decision"] == "REVISE"
+
+
+def test_matched_response_and_support():
+    from doorway_gru import matched, changes
+    from doorway_paired import probes
+
+    c = json.loads(Path("config/doorway_gru.json").read_text())
+    c["panel"] = "pilot"
+    c["parents"] = {"train": 48, "fresh": 4}
+    b = generate(c, 343, 0.0)
+    full = probes(b, c, 1.0)
+    full.update(calibration=np.ones(4, bool), innovations=np.zeros(4))
+    q = matched(b, full, c)
+    assert np.array_equal(q["x"], matched(b, full, c)["x"])
+    assert not q["turn"].reshape(-1, 3, 4)[:, 0].any()
+    assert not q["shift"].reshape(-1, 3, 4)[:, 1].any()
+    assert (np.ptp(changes(q["y"])[..., 1], axis=(1, 2)) < 1e-9).all()
+    c["motion_sd"] = [0] * 3
+    np.testing.assert_allclose(
+        references(q["x"], c)["geometry"], q["y"], atol=1e-5
+    )
+
+
+def test_no_common_support():
+    from doorway_gru import movements
+
+    bounds = {
+        k: [[0.1, 0.2], [0.05, 0.06], [0.4, 0.5], [0.4, 0.5]]
+        for k in (3, 4, 5)
+    }
+    with pytest.raises(ValueError):
+        movements(3, 0.5, bounds, 0.5)
+
+
+def test_no_forced_signature():
+    from doorway_gru import signature
+
+    c = json.loads(Path("config/doorway_gru.json").read_text())
+    c["panel"] = "pilot"
+    q = dict(
+        prediction=np.zeros((120, 4, 2)),
+        calibration=np.zeros(10, bool),
+        y=np.zeros((120, 2)),
+    )
+    q["prediction"][::2, 2, 1] = 0.6
+    q["prediction"][1::2, 2, 1] = -0.6
+    gru = np.stack([q["prediction"][:, 2]] * 2)
+    assert (
+        signature(q, gru, c, dict(decision="PASS"))["label"] == "geometry-like"
+    )
+    assert (
+        signature(q, gru, c, dict(decision="REVISE"))["label"] == "unresolved"
+    )
+    assert (
+        signature(q, gru * 3, c, dict(decision="PASS"))["label"]
+        == "unresolved"
+    )
