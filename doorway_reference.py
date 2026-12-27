@@ -52,12 +52,30 @@ def references(x: np.ndarray, c: dict) -> dict:
         return np.column_stack((depth, y))
 
     centre = vector((low + high) / 2)
-    held = vector(
-        np.where(partial, (depth * prior[0] + high) / 2, centre[:, 1])
-    )
-    first = vector(
-        np.where(partial, (low + depth * prior[1]) / 2, centre[:, 1])
-    )
+
+    def single(index, negative):
+        # Refit depth from one sample only, even for repeated full scans.
+        rows = np.arange(n)
+        side = outer[rows, index]
+        distance = (wall[rows, index] * side).sum(1) / side.sum(1).clip(1)
+        distance[blind] = np.mean(c["depth_m"])
+        rays = bins[rows, index]
+        threshold = (
+            1 + np.log1p(distance[:, None] / cos[rows, index]) / np.log(9)
+        ) / 2
+        through = (log_r[rows, index] > threshold) & mask[rows, index]
+        lo = np.where(through, rays, 99).min(1) - 0.5
+        hi = np.where(through, rays, -99).max(1) + 0.5
+        lo[~through.any(1)] = hi[~through.any(1)] = 0
+        a, b = np.tan(lo * step), np.tan(hi * step)
+        if negative:
+            b[partial] = prior[1]
+        else:
+            a[partial] = prior[0]
+        return np.column_stack((distance, distance * (a + b) / 2))
+
+    held = single(j, False)
+    first = single(seen.argmax(1), True)
     # Gaussian log odds of a through-ray vs wall in inverse mixed space.
     odds = ((log_r - expected) ** 2 - (log_r - 1) ** 2) / (
         2 * max(c["sd"], 1e-6) ** 2
@@ -79,7 +97,7 @@ def references(x: np.ndarray, c: dict) -> dict:
     bayes = vector(depth * (weights @ candidates))
     return dict(
         held=held,
-        first=first,
+        first=propagate(first, motion, j),
         last_motion=propagate(held, motion, j),
         geometry=propagate(centre, motion, j),
         bayes=propagate(bayes, motion, j, c["motion_sd"][2]),

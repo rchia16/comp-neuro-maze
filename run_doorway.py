@@ -65,6 +65,10 @@ def execute(args):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     c = json.loads(args.config.read_text())
+    if c["views"] < 2 or min(c["delays"]) < 2 or c["dt_s"] <= 0:
+        raise ValueError(
+            "Need two views, positive sampling interval and stationary final sample"
+        )
     c["panel"] = args.panel
     seed, seeds = c[args.panel]
     write(out / "effective.json", c)
@@ -128,6 +132,7 @@ def execute(args):
     splits.to_csv(out / "splits.csv", index_label="trial")
     manifest["data"] = digest(out / "trials.npz")
     manifest["splits"] = digest(out / "splits.csv")
+    assert np.array_equal(b["x"][b["k"] == 7][::2], b["x"][b["k"] == 7][1::2])
     checks["noise"] = {}
     for factor in [0, 1, 3]:
         batch = b if factor == 1 else generate(c, seed, factor)
@@ -178,7 +183,13 @@ def execute(args):
     refs["mean"] = np.broadcast_to(b["y"][train].mean(0), b["y"].shape)
     tic = perf_counter()
     refs["cache"] = cache(b["x"], b["y"], train)
-    manifest["cache_s"] = perf_counter() - tic
+    from doorway_baselines import interventions
+
+    for label, v in interventions(b["x"], b, seed):
+        if label in ("reverse_motion", "removed"):
+            v[train] = b["x"][train]
+            refs["cache_" + label] = cache(v, b["y"], train)
+    manifest["cache_three_panels_s"] = perf_counter() - tic
     manifest["cache_bytes"] = b["x"][train].nbytes + b["y"][train].nbytes
     np.savez_compressed(out / "references.npz", **refs)
     manifest["preparation_including_checks_s"] = perf_counter() - prep

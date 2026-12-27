@@ -62,6 +62,8 @@ def analyse(out: Path):
     y = b["y"]
     test = ~np.isin(b["split"], ["train", "validation"])
     k = b["k"]
+    with np.load(out / f"predictions_{seeds[-1]}.npz") as last:
+        alternate = last["current"]
     rows = []
     errors = {}
     for s in seeds:
@@ -98,7 +100,12 @@ def analyse(out: Path):
             summary["seed"] = s if name not in refs else -1
             rows.append(summary.reset_index())
         if s == seeds[0]:
-            rec = recovery(b, {**refs, **predictions}, config, seed + 5000)
+            current = predictions["current"].copy()
+            new = ~np.isin(b["split"], ["train", "validation", "fresh"])
+            current[new] = alternate[new]
+            rec = recovery(
+                b, {**refs, "current": current}, config, seed + 5000
+            )
             write(out / "recovery.json", rec)
     table = pd.concat(rows)
     table["condition"] = table.condition.map(lambda i: f"CN-DSU-{i:02d}")
@@ -179,7 +186,7 @@ def analyse(out: Path):
     )
     margin = config["margin_m"]
     stationary = effect("stationary", cells(e["held"], k == 2))
-    adv = e["held"] - e["geometry"]
+    adv = e["held"] - e["last_motion"]
     decisions = [stationary["hi"] < config["error_m"]]
     for i in [3, 4, 5]:
         for label, mask in [
@@ -310,7 +317,9 @@ def analyse(out: Path):
     ]
     for g in gates:
         report.append(
-            "|{gate}|{decision}|{estimate}|{criterion}|{evidence}|".format(**g)
+            "|{gate}|{decision}|{estimate}|{criterion}|{evidence}|".format(
+                **json.loads(json.dumps(g))
+            )
         )
     (out / "decision.md").write_text("\n".join(report) + "\n")
     print("\n".join(report))

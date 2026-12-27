@@ -71,3 +71,30 @@ def test_posterior_and_frame():
     assert metrics(y, y[::-1])[1].max() < 0.003
     assert balanced(y, np.zeros_like(y)) == 0.5
     assert np.isnan(metrics(y, np.zeros_like(y))[1]).all()
+
+
+def test_single_view_isolation(data):
+    c, b = data
+    v = b["x"].copy()
+    original = references(v, c)
+    ids = np.arange(len(v))
+    anchor = np.where(b["k"] == 1, v.shape[1] - 1, b["anchor"])
+    v[ids, anchor - 1, :21] *= 0.75
+    changed = references(v, c)
+    for key in ["held", "last_motion"]:
+        np.testing.assert_array_equal(original[key], changed[key])
+    partial = b["k"] == 6
+    for key in ["first", "last_motion"]:
+        assert len(np.unique(original[key][partial][:4], axis=0)) == 2
+    assert len(np.unique(original["geometry"][partial][:4], axis=0)) == 4
+
+
+def test_schedule_and_noise(data):
+    c, b = data
+    for v, k, j in zip(b["x"], b["k"], b["anchor"]):
+        expected = [] if k == 7 else ([-2, -1] if k == 1 else [j - 1, j])
+        mask = np.zeros(len(v), bool)
+        mask[expected] = True
+        assert np.array_equal(mask, v[:, 21:42].any(1))
+        assert not v[0, -3:].any()
+    assert np.array_equal(b["x"][b["k"] == 7][::2], b["x"][b["k"] == 7][1::2])

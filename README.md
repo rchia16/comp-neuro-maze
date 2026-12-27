@@ -1,5 +1,10 @@
 # CompNeuro Maze
 
+## Doorway spatial updating
+
+Run `python run_doorway.py --out results/dsu_dev` in the environment below.
+See [methods and progression gates](docs/doorway_v0.1.md). Synthetic only.
+
 ## Sensory correction development pilot
 
 Can repeated updates improve a spatial estimate beyond a single correction
