@@ -3,7 +3,7 @@
 ## Doorway spatial updating
 
 Run `python run_doorway.py --out results/dsu_dev` in the environment below.
-See [methods and progression gates](docs/doorway_v0.1.md). Synthetic only.
+See [methods and progression gates](docs/doorway_v0.1.md). REVISE. Cache and updating remain confusable.
 
 ## Sensory correction development pilot
 

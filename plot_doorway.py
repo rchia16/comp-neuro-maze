@@ -31,7 +31,7 @@ def plot(out: Path):
         title="Visible start • occluded path",
         xlabel="Left (m)",
         ylabel="Forward (m)",
-        ylim=(-0.02, 0.17),
+        ylim=(-0.115, 0.15),
     )
     for i in np.where((b["split"] == "opening") & (b["k"] == 2))[0][:2]:
         y = b["y"][i]
@@ -114,6 +114,11 @@ def plot(out: Path):
         title="Validation • movement",
         xlabel="Examples seen",
         ylabel="Error (m)",
+    )
+    a[6].set_xticks(
+        sorted(learn.exposure.unique()),
+        rotation=25,
+        labels=sorted(learn.exposure.unique()),
     )
     a[6].legend(fontsize=8, ncol=2)
     a[7].set(title="Frozen transfer", ylabel="Error (m)")
