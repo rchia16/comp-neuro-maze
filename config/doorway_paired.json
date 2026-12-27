@@ -1,0 +1,14 @@
+{
+ "version":"CN-DSU-R1", "scorer":"vector-1", "sensor":"fan21-v1",
+ "pilot":[1301,[2301,2302]], "verify":[1401,[2401,2402,2403,2404,2405]],
+ "parents":{"train":72,"validation":12,"fresh":20,"opening":20,"translation":20,"rotation":20,"combination":20,"curve":20},
+ "depth_m":[2.6,3.2], "step_rad":0.055, "dt_s":0.2, "delays":[4,7],
+ "views":2, "sd":0.016, "motion_sd":[0.014,0.014,0.007],
+ "edges":[[2.5,6.5],[3.5,7.5],[2.5,8.5]], "new_edges":[[1.5,8.5],[4.5,8.5]],
+ "partial":[[-6.5,-3.5],[4.5,7.5]],
+ "translation_m":[0.24,0.38],"turn_rad":[0.09,0.135],
+ "new_translation_m":0.48,"new_turn_rad":0.175,"bend_m":0.09,
+ "epochs":[0,2,8,24],"batch":128,"lr":0.003,
+ "error_m":0.15,"margin_m":0.05,"bootstrap":2000,
+ "response_sd_m":[0.16,0.4],"samples":[12,4],"recall":0.75
+}

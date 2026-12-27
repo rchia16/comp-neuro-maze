@@ -1,6 +1,8 @@
 # CompNeuro Maze
 
 ## Doorway spatial updating
+[Paired strategy recovery](docs/doorway_paired.md) extends the original pilot.
+
 
 Run `python run_doorway.py --out results/dsu_dev` in the environment below.
 See [methods and progression gates](docs/doorway_v0.1.md). REVISE. Cache and updating remain confusable.

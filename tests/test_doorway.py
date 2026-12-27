@@ -98,3 +98,48 @@ def test_schedule_and_noise(data):
         assert np.array_equal(mask, v[:, 21:42].any(1))
         assert not v[0, -3:].any()
     assert np.array_equal(b["x"][b["k"] == 7][::2], b["x"][b["k"] == 7][1::2])
+
+
+def test_paired_kinematics_and_inputs(data):
+    from doorway_paired import probes
+    from doorway_trials import SCALE
+
+    c, _ = data
+    b = generate(c, 151, 0)
+    for dose in (1.0, 0.5):
+        q = probes(b, c, dose)
+        assert "train" not in q["split"]
+        assert np.all(q["shift"][::2] == -q["shift"][1::2])
+        assert np.array_equal(q["x"][::2, :, :42], q["x"][1::2, :, :42])
+        assert np.array_equal(q["x"][::2, -1], q["x"][1::2, -1])
+        v = b["y"][q["anchor_row"]].copy()
+        for frame in q["x"].transpose(1, 0, 2):
+            f, l, a = (frame[:, -3:] * SCALE).T
+            u, w = v[:, 0] - f, v[:, 1] - l
+            v = np.column_stack(
+                [u * np.cos(a) + w * np.sin(a), w * np.cos(a) - u * np.sin(a)]
+            )
+        np.testing.assert_allclose(v, q["y"], atol=1e-6)
+
+
+def test_signed_features_use_only_responses():
+    from doorway_paired import features
+
+    r = np.zeros((1, 1, 1, 2, 2, 2))
+    r[0, 0, 0, :, :, 1] = [[-0.7, -1.3], [1.3, 0.7]]
+    assert np.allclose(features(r, None, True), [0.3, 1])
+    assert np.allclose(features(r[:, :, :, :, ::-1], None, True), [-0.3, 1])
+    assert np.allclose(features(r + 4, None, True), [0.3, 1])
+
+
+def test_recovery_does_not_pass_identical_strategies():
+    from doorway_paired import classify
+
+    f = np.zeros((16, 4, 6))
+    result = classify(
+        f,
+        np.arange(16) < 4,
+        dict(bootstrap=100, recall=0.75),
+        np.random.default_rng(1),
+    )
+    assert result["decision"] == "REVISE"
