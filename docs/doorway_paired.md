@@ -73,3 +73,51 @@ use parent, strategy, probe, anchor, direction and coordinate. Strategy
 order is current, held, geometry, cache. Paired manifest hashes outputs
 and records total wall time. Original manifest records the reused runner
 and its historical upstream base. R1 starts at the parent specified here.
+
+## Results · REVISE · 27 December 2026
+
+Frozen source 5f4165003c97347386bc7b5a97fd7d465ec9d031. Baseline 131
+tests, focused 9, both complete runs 134 passing tests. Development took
+48.2 s and verification 63.2 s. Driver RSS before the added analysis was
+579440 and 575888 KiB respectively. Both returned PASS, PASS, PASS,
+REVISE, PASS. The historical experiment and its original gate report
+remain available. No progression or change to shared methods.
+
+| Verification panel | Current | Retention | Updating | Cache |
+|---|---:|---:|---:|---:|
+| Original method, same new environment | 89% | 41% | 35% | 49% |
+| Same paired trials, unsigned | 100% | 99% | 98% | 71% |
+| Primary paired signed | 100% | 100% | 97% | 92% |
+| Half combined amplitudes, signed | 100% | 100% | 55% | 51% |
+| Higher response noise, signed | 100% | 87% | 85% | 58% |
+
+G4 passes for these four known generators. Primary 95% parent bootstrap
+intervals were 100–100%, 100–100%, 93–100% and 86–97%. Perfect samples
+give degenerate empirical intervals, not certainty. Global permutation
+p=0.001. Three updaters were called caches and eight caches were called
+updaters. Pilot recall was 100%, 100%, 99%, 93%. An independent NumPy
+replay reproduced the verification confusion matrix. Double-precision
+retrieval changed 32 of 1,584 full-panel cache responses and reduced
+cache recall by one point. The primary decision was unchanged.
+
+The full reinforcing probe alone recovered 98% of updaters and 91% of
+caches. Opposing motion alone recovered 32% and 51%. A post hoc range
+check found all 100 reinforcing target half-differences exceeded the
+largest within-anchor training half-difference of 0.378 m. The mean
+target, updater and cache changes were 0.705, 0.706 and 0.320 m. Thus
+extrapolation could explain separation. Signed scoring alone did not
+improve every class. No claim of general cache exclusion follows.
+
+G3 remains unresolved. On the unchanged 2,400 shifted movement rows
+the cache averaged 0.133 m versus GRU 0.195 m over five fits. Paired
+cache minus GRU was −0.062 m [−0.089, −0.036]. All seeds favoured cache.
+No learned candidate cleared all original comparisons. G4 concerns
+known generators only. No GRU strategy label follows.
+
+Proposed RS entry (RS-08, CN-09, XP-06): validated local synthetic
+discrimination for the frozen full-scale panel, with failures at half
+amplitude and greater noise. Keep the study at REVISE. Proposed DL
+entry (DL-10/11): retain paired probes alongside the original sampling
+because unsigned errors confounded retention and cache. A future
+within-range test should match displacement distributions before
+attributing separation to transformation rules. No scale-up.

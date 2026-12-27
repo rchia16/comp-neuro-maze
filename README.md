@@ -1,11 +1,11 @@
 # CompNeuro Maze
 
 ## Doorway spatial updating
-[Paired strategy recovery](docs/doorway_paired.md) extends the original pilot.
+[Paired strategy recovery](docs/doorway_paired.md) passes Gate 4. Gate 3 still requires revision.
 
 
 Run `python run_doorway.py --out results/dsu_dev` in the environment below.
-See [methods and progression gates](docs/doorway_v0.1.md). REVISE. Cache and updating remain confusable.
+See [methods and progression gates](docs/doorway_v0.1.md). Original result: REVISE.
 
 ## Sensory correction development pilot
 
