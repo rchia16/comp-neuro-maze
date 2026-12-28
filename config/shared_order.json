@@ -1,0 +1,73 @@
+{
+  "id": "CN-AM-ORDER-01",
+  "audio": "8b28eb3b8e2bc045005813d43f3af8a66d152873",
+  "parent": "fb3cda48e2010ca020b3905d6bde8d28c4461b19",
+  "protocol_sha256": "02f3006edbb182f7b23153a8a02a56ab3b9c8809fa4eba5cf9cab7078cc2ea99",
+  "pins": {
+    "collision_feedback.py": "3201506b0df4d5f992b7fa79822a34f4ae6e7de0",
+    "config.py": "ac9e8c9fc6eb8648ea6ebe8519a6dfe46e54072d",
+    "sound_design.py": "f8f2bba8ffc21db25d3f6eaaed1d6deb9e4cc4b3",
+    "audio_engine.py": "346612b8828711d2c251d13177d142ec67183a03",
+    "maze.py": "98bb21a652b8a7aab5974d05aa511285540f2fae",
+    "observation_recorder.py": "3ed29b4f7ae38a6f086d735fcb3d2a95f56b7455",
+    "psychophysics.py": "82047dcb113ced8a1e6a340984122e5d4c2cf389",
+    "longitudinal/stimuli.py": "ec5f93ef4807a8f4d76ec4109d51536e06104df4",
+    "config/default.json": "75548e09331e473ff7b77239fffc5edf2c6a0c8e",
+    "assets/hrtf/kemar.npz": "849c1758a13777427bbbca205b52a1d416bb71fa",
+    "config/longitudinal.json": "894b7284ed9b4a3f65012ccdf2872aaad23be0be",
+    "examples/v042_synthetic_acquisition/beh/trajectory.tsv": "5f58de2517b09a1d7122391ad09f16f3a630a422",
+    "examples/v042_synthetic_acquisition/beh/spatial_observations.tsv": "0af7aa612044edac984294c388041744883ca0af",
+    "behaviour.py": "a15ad068491b48305ab255a6aa7568d3580a9b6b",
+    "examples/longitudinal/expected.json": "2f2a65de8b66ccda496c0237ff6bdeebd3f7573e",
+    "longitudinal/geometry.py": "aba62d1171a9a6a8b533f3eafb5b4de6f8bd9dd3",
+    "longitudinal/score.py": "ab7ca082908ea1cc4ee16b353b01e9a34ddc6ce5"
+  },
+  "panels": {
+    "dev": [
+      32131
+    ],
+    "verify": [
+      63211,
+      74317,
+      85421
+    ]
+  },
+  "train": 80,
+  "groups": 24,
+  "train_angles_deg": [
+    30,
+    40,
+    45
+  ],
+  "train_straight_ticks": [
+    7,
+    10,
+    13
+  ],
+  "test_angles_deg": [
+    34,
+    42
+  ],
+  "test_straight_ticks": [
+    9,
+    11
+  ],
+  "strategies": [
+    "current",
+    "hold",
+    "additive",
+    "nearest",
+    "lookup",
+    "GRU",
+    "update"
+  ],
+  "width": 32,
+  "epochs": 36,
+  "noise_m": 0.15,
+  "lapse": 0.05,
+  "stress_m": 0.3,
+  "min_recall": 0.75,
+  "min_lower": 0.5,
+  "permutations": 999,
+  "alpha": 0.05
+}
