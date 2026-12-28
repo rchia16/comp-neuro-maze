@@ -11,7 +11,7 @@ import numpy as np
 def plot(root):
     report = json.loads((root / "report.json").read_text())
     recovery = report["pcm"]["recovery"]
-    fig, axes = plt.subplots(1, 2, figsize=(12.3, 5.9))
+    fig, axes = plt.subplots(1, 2, figsize=(12.3, 6.7))
     names = ["Current", "Hold", "Additive", "Nearest", "Lookup", "GRU", "Update"]
     for ax, key, title in zip(
         axes,
@@ -51,7 +51,7 @@ def plot(root):
         f"{report['panel'].title()}   •   {n} panels per row   •   24 trials per panel   •   AudioMaze PCM   •   Diagonal cells are correct",
         ha="center",
     )
-    fig.tight_layout(rect=(0, 0.06, 1, 0.93))
+    fig.tight_layout(rect=(0, 0.14, 1, 0.93))
     fig.savefig(root / "recovery.png", dpi=180)
     plt.close(fig)
 

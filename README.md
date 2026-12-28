@@ -2,7 +2,8 @@
 
 ## Doorway spatial updating
 
-[Shared AudioMaze synthetic pilot](docs/shared_order.md) tests response recovery with matched movement order.
+[Shared AudioMaze synthetic pilot](docs/shared_order.md) found [unresolved strategy recovery](docs/shared_order_results.md) with matched movement order.
+
 [GRU response comparison and matched controls](docs/doorway_gru.md) remain unresolved within range.
 
 [Paired strategy recovery](docs/doorway_paired.md) passes Gate 4. Gate 3 still requires revision.
